@@ -1,4 +1,21 @@
 import type { User, Driver, Delivery } from './types'
+import { supabase } from './supabase'
+
+// Best-effort mirror into Supabase so a Super Admin has a shared, cross-device
+// view of registered accounts. Never blocks or breaks the local onboarding flow
+// if Supabase is unreachable or misconfigured.
+function mirrorProfileToSupabase(user: User): void {
+  supabase.from('profiles').insert([{
+    id: user.id,
+    name: user.name,
+    email: user.email || null,
+    phone: user.phone || null,
+    role: user.role === 'both' ? 'client' : user.role,
+    is_business: !!user.isBusiness,
+  }]).then(({ error }) => {
+    if (error) console.warn('[Supabase] profile mirror failed:', error.message)
+  })
+}
 
 const STORAGE_KEYS = {
   CURRENT_USER: 'cargoshare_current_user',
@@ -58,6 +75,7 @@ export const createUser = (userData: Omit<User, 'id' | 'createdAt' | 'rating' | 
   }
   users.push(newUser)
   setItem(STORAGE_KEYS.USERS, users)
+  mirrorProfileToSupabase(newUser)
   return newUser
 }
 
@@ -98,6 +116,7 @@ export const createDriver = (driverData: Omit<Driver, 'id' | 'createdAt' | 'rati
   }
   drivers.push(newDriver)
   setItem(STORAGE_KEYS.DRIVERS, drivers)
+  mirrorProfileToSupabase(newDriver)
   return newDriver
 }
 

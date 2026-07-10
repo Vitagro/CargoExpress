@@ -5,7 +5,8 @@ export interface User {
   name: string
   email: string
   phone: string
-  role: 'client' | 'driver' | 'both'
+  role: 'client' | 'driver' | 'both' | 'super_admin'
+  isBusiness?: boolean
   avatar?: string
   rating: number
   totalDeliveries: number

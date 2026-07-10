@@ -41,6 +41,7 @@
     "@capacitor/camera": "latest",
     "@capacitor/geolocation": "latest",
     "@capacitor/splash-screen": "latest",
+    "@supabase/supabase-js": "^2.45.0",
     "react-leaflet": "^5.0.0",
     "leaflet": "^1.9.4",
     "@vercel/analytics": "latest"

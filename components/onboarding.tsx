@@ -27,6 +27,7 @@ export function Onboarding() {
     name: '',
     email: '',
     phone: '',
+    isBusiness: false,
     vehicleType: '' as VehicleType | '',
     vehiclePlate: '',
     vehicleColor: '',
@@ -35,6 +36,9 @@ export function Onboarding() {
     maxWeight: '',
     maxVolume: '',
   })
+
+  // Email is optional everywhere except for a driver/transport account registering as a business.
+  const emailRequired = selectedRole === 'driver' && formData.isBusiness
   
   const [documents, setDocuments] = useState({
     cin: '',
@@ -54,7 +58,16 @@ export function Onboarding() {
   }
 
   const handleSubmit = () => {
-    if (!formData.name || !formData.email || !formData.phone) {
+    if (!formData.name || !formData.phone) {
+      toast({
+        title: t('errors.error'),
+        description: t('errors.fillRequired'),
+        variant: 'destructive',
+      })
+      return
+    }
+
+    if (emailRequired && !formData.email) {
       toast({
         title: t('errors.error'),
         description: t('errors.fillRequired'),
@@ -88,6 +101,7 @@ export function Onboarding() {
         email: formData.email,
         phone: formData.phone,
         role: 'driver',
+        isBusiness: formData.isBusiness,
         vehicleType: formData.vehicleType as VehicleType,
         vehiclePlate: formData.vehiclePlate,
         vehicleColor: formData.vehicleColor,
@@ -248,7 +262,7 @@ export function Onboarding() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="email">{t('form.email')} *</Label>
+              <Label htmlFor="email">{t('form.email')} {emailRequired ? '*' : '(facultatif)'}</Label>
               <Input
                 id="email"
                 type="email"
@@ -272,6 +286,19 @@ export function Onboarding() {
 
           {selectedRole === 'driver' && (
             <>
+              <div className="flex items-center gap-2 pt-2">
+                <input
+                  type="checkbox"
+                  id="isBusiness"
+                  className="h-4 w-4 rounded border-gray-300"
+                  checked={formData.isBusiness}
+                  onChange={(e) => setFormData((prev) => ({ ...prev, isBusiness: e.target.checked }))}
+                />
+                <Label htmlFor="isBusiness" className="cursor-pointer font-normal">
+                  Je m'inscris en tant qu'entreprise (email professionnel requis)
+                </Label>
+              </div>
+
               <div className="pt-4 border-t">
                 <h3 className="font-semibold mb-4 text-balance">{t('form.vehicleInfo')}</h3>
                 <div className="grid md:grid-cols-2 gap-4">
