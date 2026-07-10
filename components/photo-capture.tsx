@@ -2,11 +2,13 @@
 
 import React from "react"
 
-import { useState, useRef } from 'react'
-import { Camera, Upload, X, ImageIcon } from 'lucide-react'
+import { useRef, useState } from 'react'
+import { Camera as CameraIcon, Upload, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Label } from '@/components/ui/label'
+import { Camera, CameraResultType, CameraSource } from '@capacitor/camera'
+import { Capacitor } from '@capacitor/core'
 
 interface PhotoCaptureProps {
   onPhotoCapture: (photoUrl: string) => void
@@ -14,54 +16,31 @@ interface PhotoCaptureProps {
 }
 
 export function PhotoCapture({ onPhotoCapture, currentPhoto }: PhotoCaptureProps) {
-  const [showCamera, setShowCamera] = useState(false)
   const [previewUrl, setPreviewUrl] = useState<string | undefined>(currentPhoto)
-  const videoRef = useRef<HTMLVideoElement>(null)
-  const canvasRef = useRef<HTMLCanvasElement>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
-  const streamRef = useRef<MediaStream | null>(null)
 
-  const startCamera = async () => {
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ 
-        video: { facingMode: 'environment' } 
-      })
-      streamRef.current = stream
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream
-        videoRef.current.play()
+  const takePhoto = async () => {
+    // Native camera on Android/iOS handles the permission prompt itself — far more
+    // reliable than requesting a live getUserMedia() video stream inside the WebView,
+    // which Android's WebView does not reliably grant camera access to.
+    if (Capacitor.isNativePlatform()) {
+      try {
+        const photo = await Camera.getPhoto({
+          quality: 80,
+          resultType: CameraResultType.DataUrl,
+          source: CameraSource.Camera,
+        })
+        if (photo.dataUrl) {
+          setPreviewUrl(photo.dataUrl)
+          onPhotoCapture(photo.dataUrl)
+        }
+      } catch (error) {
+        // User cancelled or permission denied — nothing to show, matches native camera UX
+        console.error('Erreur accès caméra:', error)
       }
-      setShowCamera(true)
-    } catch (error) {
-      console.error('Erreur accès caméra:', error)
-      alert('Impossible d\'accéder à la caméra. Veuillez vérifier les permissions.')
-    }
-  }
-
-  const stopCamera = () => {
-    if (streamRef.current) {
-      streamRef.current.getTracks().forEach(track => track.stop())
-      streamRef.current = null
-    }
-    setShowCamera(false)
-  }
-
-  const capturePhoto = () => {
-    if (videoRef.current && canvasRef.current) {
-      const video = videoRef.current
-      const canvas = canvasRef.current
-      
-      canvas.width = video.videoWidth
-      canvas.height = video.videoHeight
-      
-      const ctx = canvas.getContext('2d')
-      if (ctx) {
-        ctx.drawImage(video, 0, 0)
-        const photoUrl = canvas.toDataURL('image/jpeg', 0.8)
-        setPreviewUrl(photoUrl)
-        onPhotoCapture(photoUrl)
-        stopCamera()
-      }
+    } else {
+      // Plain browser (desktop dev/preview) — fall back to the file input's camera capture
+      fileInputRef.current?.click()
     }
   }
 
@@ -86,42 +65,16 @@ export function PhotoCapture({ onPhotoCapture, currentPhoto }: PhotoCaptureProps
     }
   }
 
-  if (showCamera) {
-    return (
-      <Card className="p-4 space-y-4">
-        <div className="relative aspect-video bg-black rounded-lg overflow-hidden">
-          <video
-            ref={videoRef}
-            className="w-full h-full object-cover"
-            autoPlay
-            playsInline
-            muted
-          />
-          <canvas ref={canvasRef} className="hidden" />
-        </div>
-        <div className="flex gap-2">
-          <Button onClick={capturePhoto} className="flex-1">
-            <Camera className="mr-2 h-4 w-4" />
-            Prendre la photo
-          </Button>
-          <Button onClick={stopCamera} variant="outline" className="bg-transparent">
-            <X className="h-4 w-4" />
-          </Button>
-        </div>
-      </Card>
-    )
-  }
-
   return (
     <div className="space-y-2">
       <Label>Photo de la marchandise (optionnel)</Label>
-      
+
       {previewUrl ? (
         <Card className="relative p-2">
           <div className="relative aspect-video bg-muted rounded-lg overflow-hidden">
-            <img 
-              src={previewUrl || "/placeholder.svg"} 
-              alt="Marchandise" 
+            <img
+              src={previewUrl || "/placeholder.svg"}
+              alt="Marchandise"
               className="w-full h-full object-cover"
             />
           </div>
@@ -139,13 +92,13 @@ export function PhotoCapture({ onPhotoCapture, currentPhoto }: PhotoCaptureProps
           <Button
             type="button"
             variant="outline"
-            onClick={startCamera}
+            onClick={takePhoto}
             className="h-24 flex flex-col gap-2 bg-transparent"
           >
-            <Camera className="h-6 w-6" />
+            <CameraIcon className="h-6 w-6" />
             <span className="text-sm">Prendre photo</span>
           </Button>
-          
+
           <Button
             type="button"
             variant="outline"
@@ -155,11 +108,12 @@ export function PhotoCapture({ onPhotoCapture, currentPhoto }: PhotoCaptureProps
             <Upload className="h-6 w-6" />
             <span className="text-sm">Charger fichier</span>
           </Button>
-          
+
           <input
             ref={fileInputRef}
             type="file"
             accept="image/*"
+            capture="environment"
             onChange={handleFileUpload}
             className="hidden"
           />
