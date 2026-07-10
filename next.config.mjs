@@ -6,8 +6,7 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  // Pour générer une version mobile avec Capacitor, décommentez la ligne suivante :
-  // output: 'export',
+  output: 'export',
   trailingSlash: true,
 }
 

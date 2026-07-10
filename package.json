@@ -6,7 +6,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "android:add": "npm run build && npx cap add android",
+    "android:sync": "npm run build && npx cap sync android",
+    "android:open": "npx cap open android",
+    "ios:add": "npm run build && npx cap add ios",
+    "ios:sync": "npm run build && npx cap sync ios",
+    "ios:open": "npx cap open ios"
   },
   "dependencies": {
     "react": "latest",
@@ -31,6 +37,10 @@
     "@capacitor/cli": "latest",
     "@capacitor/core": "latest",
     "@capacitor/android": "latest",
+    "@capacitor/ios": "latest",
+    "@capacitor/camera": "latest",
+    "@capacitor/geolocation": "latest",
+    "@capacitor/splash-screen": "latest",
     "react-leaflet": "^5.0.0",
     "leaflet": "^1.9.4",
     "@vercel/analytics": "latest"
