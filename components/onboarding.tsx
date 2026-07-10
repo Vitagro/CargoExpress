@@ -117,9 +117,22 @@ export function Onboarding() {
 
   if (step === 'role') {
     return (
-      <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-primary/5 via-background to-accent/5">
-        <div className="w-full max-w-4xl space-y-8 animate-slide-up">
+      <div className="relative min-h-screen flex items-center justify-center p-4 overflow-hidden bg-gradient-to-br from-primary/5 via-background to-background">
+        <div className="absolute inset-0 opacity-[0.05] pointer-events-none"
+          style={{
+            backgroundImage: "radial-gradient(circle,hsl(var(--primary)) 1.5px,transparent 1.5px)",
+            backgroundSize: "26px 26px",
+          }} />
+        <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-primary/10 blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 -right-24 w-96 h-96 rounded-full pointer-events-none"
+          style={{ background: "rgba(245,158,11,0.10)", filter: "blur(64px)" }} />
+
+        <div className="relative w-full max-w-4xl space-y-8 animate-slide-up">
           <div className="text-center space-y-3">
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl mb-2 shadow-lg shadow-primary/25"
+              style={{ background: "linear-gradient(135deg,#6366f1,#818cf8)" }}>
+              <Package className="h-8 w-8 text-white" />
+            </div>
             <h1 className="text-4xl md:text-5xl font-bold text-balance bg-gradient-to-r from-primary via-primary/80 to-primary bg-clip-text text-transparent">
               {t('onboarding.welcome')}
             </h1>
@@ -129,7 +142,7 @@ export function Onboarding() {
           </div>
 
           <div className="grid md:grid-cols-2 gap-6">
-            <Card 
+            <Card
               className="cursor-pointer transition-all hover:shadow-xl hover:border-primary hover:scale-[1.02] hover:shadow-primary/10 group"
               onClick={() => handleRoleSelect('client')}
             >
@@ -162,13 +175,17 @@ export function Onboarding() {
               </CardContent>
             </Card>
 
-            <Card 
-              className="cursor-pointer transition-all hover:shadow-xl hover:border-accent hover:scale-[1.02] hover:shadow-accent/10 group"
+            <Card
+              className="cursor-pointer transition-all hover:shadow-xl hover:scale-[1.02] group"
+              style={{ borderColor: "transparent" }}
+              onMouseEnter={(e) => (e.currentTarget.style.borderColor = "#f59e0b")}
+              onMouseLeave={(e) => (e.currentTarget.style.borderColor = "transparent")}
               onClick={() => handleRoleSelect('driver')}
             >
               <CardHeader className="text-center pb-4">
-                <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-accent/10 to-accent/5 mb-4 mx-auto group-hover:from-accent/20 group-hover:to-accent/10 transition-colors">
-                  <Truck className="h-10 w-10 text-accent" />
+                <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl mb-4 mx-auto transition-colors"
+                  style={{ background: "linear-gradient(135deg,rgba(245,158,11,0.14),rgba(245,158,11,0.06))" }}>
+                  <Truck className="h-10 w-10" style={{ color: "#f59e0b" }} />
                 </div>
                 <CardTitle className="text-2xl text-balance font-bold">{t('onboarding.driver')}</CardTitle>
                 <CardDescription className="text-pretty">
@@ -177,19 +194,19 @@ export function Onboarding() {
               </CardHeader>
               <CardContent className="space-y-3 text-sm text-muted-foreground">
                 <div className="flex items-center gap-3">
-                  <div className="w-2 h-2 rounded-full bg-accent flex-shrink-0" />
+                  <div className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: "#f59e0b" }} />
                   <p className="text-pretty">{t('onboarding.driverFeature1')}</p>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="w-2 h-2 rounded-full bg-accent flex-shrink-0" />
+                  <div className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: "#f59e0b" }} />
                   <p className="text-pretty">{t('onboarding.driverFeature2')}</p>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="w-2 h-2 rounded-full bg-accent flex-shrink-0" />
+                  <div className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: "#f59e0b" }} />
                   <p className="text-pretty">{t('onboarding.driverFeature3')}</p>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="w-2 h-2 rounded-full bg-accent flex-shrink-0" />
+                  <div className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: "#f59e0b" }} />
                   <p className="text-pretty">{t('onboarding.driverFeature4')}</p>
                 </div>
               </CardContent>
