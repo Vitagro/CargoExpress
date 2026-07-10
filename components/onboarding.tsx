@@ -13,6 +13,7 @@ import { createUser, createDriver } from '@/lib/storage'
 import { useToast } from '@/hooks/use-toast'
 import type { VehicleType } from '@/lib/types'
 import { DocumentUploader } from '@/components/document-uploader'
+import { LanguageSelector } from '@/components/language-selector'
 
 type Role = 'client' | 'driver'
 
@@ -118,6 +119,9 @@ export function Onboarding() {
   if (step === 'role') {
     return (
       <div className="relative min-h-screen flex items-center justify-center p-4 overflow-hidden bg-gradient-to-br from-primary/5 via-background to-background">
+        <div className="absolute top-4 right-4 z-20">
+          <LanguageSelector />
+        </div>
         <div className="absolute inset-0 opacity-[0.05] pointer-events-none"
           style={{
             backgroundImage: "radial-gradient(circle,hsl(var(--primary)) 1.5px,transparent 1.5px)",
@@ -218,7 +222,10 @@ export function Onboarding() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-primary/10 via-background to-accent/10">
+    <div className="relative min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-primary/10 via-background to-accent/10">
+      <div className="absolute top-4 right-4 z-20">
+        <LanguageSelector />
+      </div>
       <Card className="w-full max-w-2xl">
         <CardHeader>
           <CardTitle className="text-2xl text-balance">
