@@ -23,6 +23,9 @@ export interface PricingResult {
   subtotal: number
   minimumPrice: number
   finalPrice: number
+  /** Fourchette de prix suggérée (négociable) autour du prix calculé, selon poids + trajet */
+  suggestedMinPrice: number
+  suggestedMaxPrice: number
   breakdown: string[]
 }
 
@@ -132,11 +135,22 @@ export function calculatePrice(factors: PricingFactors): PricingResult {
   
   // 10. Prix final
   const finalPrice = Math.max(finalSubtotal, minimumPrice)
-  
+
   if (finalPrice === minimumPrice && finalSubtotal < minimumPrice) {
     breakdown.push(`Prix minimum appliqué: ${minimumPrice} DH`)
   }
-  
+
+  // 11. Fourchette de prix suggérée (négociable) — la marge s'élargit avec le
+  // poids et la distance : plus le trajet est long/lourd, plus il y a de
+  // variabilité réelle (trafic, manutention, carburant), donc plus de marge
+  // de négociation des deux côtés.
+  const roundTo5 = (n: number) => Math.round(n / 5) * 5
+  const distanceSpread = Math.min(0.15, (factors.distance / 100) * 0.05)
+  const weightSpread = Math.min(0.15, ((factors.weight ?? 0) / 200) * 0.05)
+  const spread = 0.10 + distanceSpread + weightSpread
+  const suggestedMinPrice = Math.max(minimumPrice, roundTo5(finalPrice * (1 - spread)))
+  const suggestedMaxPrice = Math.max(suggestedMinPrice + 5, roundTo5(finalPrice * (1 + spread)))
+
   return {
     basePrice,
     distancePrice,
@@ -148,6 +162,8 @@ export function calculatePrice(factors: PricingFactors): PricingResult {
     subtotal,
     minimumPrice,
     finalPrice,
+    suggestedMinPrice,
+    suggestedMaxPrice,
     breakdown,
   }
 }

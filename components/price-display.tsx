@@ -71,6 +71,13 @@ export function PriceDisplay({ pricing, onAccept, onModify, showActions = true }
           {t('client.calculatedPrice')}
         </p>
 
+        <div className="rounded-lg bg-background/60 border border-primary/15 px-3 py-2 flex items-center justify-between">
+          <span className="text-xs text-muted-foreground">{t('client.suggestedRange')}</span>
+          <span className="text-sm font-semibold">
+            {pricing.suggestedMinPrice} – {pricing.suggestedMaxPrice} {t('currency')}
+          </span>
+        </div>
+
         {showActions && (
           <div className="flex gap-2 pt-2">
             {onAccept && (

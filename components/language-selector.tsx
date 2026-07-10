@@ -16,6 +16,7 @@ export function LanguageSelector() {
   const languages: { code: Language; label: string; flag: string }[] = [
     { code: 'fr', label: 'Français', flag: '🇫🇷' },
     { code: 'ar', label: 'العربية', flag: '🇲🇦' },
+    { code: 'darija', label: 'الدارجة', flag: '🇲🇦' },
     { code: 'en', label: 'English', flag: '🇬🇧' },
   ]
 

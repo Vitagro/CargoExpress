@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useState, useEffect, type ReactNode } from 'react'
 
-export type Language = 'fr' | 'ar' | 'en'
+export type Language = 'fr' | 'ar' | 'en' | 'darija'
 
 interface LanguageContextType {
   language: Language
@@ -205,6 +205,7 @@ const translations = {
     'client.destination': 'Destination',
     'client.estimatedPrice': 'Prix estimé',
     'client.calculatedPrice': 'Prix calculé automatiquement',
+    'client.suggestedRange': 'Fourchette suggérée',
     'client.minimumPrice': 'Prix minimum',
     'client.priceBreakdown': 'Détails du prix',
     'client.acceptPrice': 'Accepter ce prix',
@@ -436,6 +437,7 @@ const translations = {
     'client.destination': 'الوجهة',
     'client.estimatedPrice': 'السعر المقدر',
     'client.calculatedPrice': 'السعر محسوب تلقائياً',
+    'client.suggestedRange': 'النطاق المقترح',
     'client.minimumPrice': 'الحد الأدنى للسعر',
     'client.priceBreakdown': 'تفاصيل السعر',
     'client.acceptPrice': 'قبول هذا السعر',
@@ -472,6 +474,238 @@ const translations = {
     'cargo.cartons': 'صناديق / طرود',
     'cargo.fragile': 'أغراض قابلة للكسر',
     'cargo.autre': 'أخرى',
+  },
+  darija: {
+    // Navigation & General
+    'app.title': 'كارگو إكسبريس',
+    'app.name': 'كارگو إكسبريس',
+    'app.description': 'نقل البضاعة بالترسيكل ولهوندا الصغيرة',
+    'tabs.sender': 'لي كيصيفط',
+    'tabs.driver': 'السائق',
+    'menu.profile': 'البروفيل ديالي',
+    'menu.history': 'التاريخ ديال الطلبات',
+    'menu.logout': 'خروج',
+    'footer.title': 'كارگو إكسبريس - نقل البضاعة بالترسيكل وهوندا',
+    'footer.platforms': 'آيفون و أندرويد',
+    'sender': 'لي كيصيفط',
+    'driver': 'السائق',
+    'logout': 'خروج',
+    'yes': 'ايه',
+    'no': 'لا',
+    'next': 'لي بعد',
+    'back': 'رجوع',
+    'submit': 'صيفط',
+    'confirm': 'أكد',
+    'cancel': 'إلغاء',
+
+    // Errors & Success
+    'errors.error': 'كاين مشكل',
+    'errors.fillRequired': 'عافاك عمر جميع الخانات المطلوبة',
+    'errors.fillVehicle': 'عافاك عمر جميع المعلومات ديال المركبة',
+    'errors.uploadDocuments': 'عافاك زيد جميع الوثائق المطلوبة',
+    'success.welcome': 'مرحبا بيك!',
+    'success.accountCreated': 'الكونط ديالك تصاوب مزيان',
+
+    // Onboarding
+    'onboarding.welcome': 'مرحبا بيك ف كارگو إكسبريس',
+    'onboarding.subtitle': 'نقل البضاعة بالترسيكل والكاميونيطات الصغار',
+    'onboarding.enterInfo': 'دخل المعلومات ديالك باش تبدا',
+    'onboarding.sender': 'أنا كنصيفط بضاعة',
+    'onboarding.senderDesc': 'صيفط البضاعة ديالك بزربة وف الأمان',
+    'onboarding.driver': 'أنا سائق',
+    'onboarding.driverDesc': 'ربح الفلوس منين توصل بالترسيكل ولا هوندا ديالك',
+    'onboarding.feature1': 'توصيل ف الوقت',
+    'onboarding.feature2': 'اقترح الثمن ديالك',
+    'onboarding.feature3': 'سائقين موثوقين',
+    'onboarding.feature4': 'تتبع مباشر',
+    'onboarding.driverFeature1': 'التوقيت اللي كيناسبك',
+    'onboarding.driverFeature2': 'قبل الأثمنة ديالك',
+    'onboarding.driverFeature3': 'خلاص مباشر',
+    'onboarding.driverFeature4': 'دعم 24/7',
+    'onboarding.create.sender': 'صاوب كونط ديال لي كيصيفط',
+    'onboarding.create.driver': 'صاوب كونط ديال السائق',
+
+    // Form Fields
+    'form.fullName': 'السميا الكاملة',
+    'form.fullNamePlaceholder': 'محمد العمراني',
+    'form.email': 'الإيميل',
+    'form.emailPlaceholder': 'mohammed@example.ma',
+    'form.phone': 'الطيليفون',
+    'form.phonePlaceholder': '+212 6 12 34 56 78',
+    'form.vehicleInfo': 'المعلومات ديال المركبة',
+    'form.vehicleType': 'نوع المركبة',
+    'form.chooseVehicle': 'ختار مركبة',
+    'form.licensePlate': 'رقم الطوموبيل',
+    'form.color': 'اللون',
+    'form.colorPlaceholder': 'زرق',
+    'form.year': 'العام',
+    'form.maxWeight': 'الوزن الأقصى (كيلو)',
+    'form.maxVolume': 'الحجم الأقصى (م³)',
+    'form.licenseNumber': 'رقم رخصة السياقة',
+    'form.requiredDocuments': 'الوثائق المطلوبة',
+    'form.driverPhoto': 'تصويرة ديال السائق',
+    'form.cin': 'الكارط ناسيونال',
+    'form.driverLicense': 'رخصة السياقة',
+    'form.registration': 'الكارط گريز',
+    'form.vehiclePhoto': 'تصويرة ديال المركبة',
+    'form.createAccount': 'صاوب الكونط ديالي',
+
+    // Vehicle Info
+    'vehicle.tricycle': 'ترسيكل',
+    'vehicle.honda': 'هوندا (كاميونيط صغير)',
+
+    // Documents
+    'documents.title': 'الوثائق المطلوبة',
+    'documents.cin': 'الكارط ناسيونال',
+    'documents.license': 'رخصة السياقة',
+    'documents.registration': 'الكارط گريز',
+    'documents.vehicle.photo': 'تصويرة ديال المركبة',
+    'documents.upload': 'زيد',
+    'documents.take.photo': 'صور',
+    'documents.uploaded': 'الوثيقة تزادت',
+
+    // Delivery Form
+    'delivery.pickup': 'فين غادي ناخد البضاعة',
+    'delivery.destination': 'فين غادي نوصلها',
+    'delivery.product.type': 'نوع المنتوج',
+    'delivery.weight': 'الوزن (كيلو)',
+    'delivery.volume': 'الحجم (م³)',
+    'delivery.description': 'وصف البضاعة',
+    'delivery.photo': 'تصويرة ديال البضاعة',
+    'delivery.handling': 'محتاج شي حد يعاون فالتحميل',
+    'delivery.handling.people': 'شحال من واحد محتاجين',
+    'delivery.recipient.name': 'سميا ديال لي غادي يوصلوه',
+    'delivery.recipient.phone': 'الطيليفون ديال لي غادي يوصلوه',
+    'delivery.price': 'اقترح ثمن',
+
+    // Currency & Units
+    'currency': 'درهم',
+    'unit.kg': 'كيلو',
+    'unit.m3': 'م³',
+    'unit.km': 'كم',
+    'unit.min': 'دقيقة',
+
+    // Communication
+    'communication.call': 'عيط',
+    'communication.sms': 'ميساج',
+    'communication.whatsapp': 'واتساب',
+    'communication.contact': 'تواصل',
+    'communication.calling': 'كيعيط...',
+    'communication.sendMessage': 'صيفط ميساج',
+
+    // Payment
+    'payment.method': 'طريقة الخلاص',
+    'payment.cash': 'كاش',
+    'payment.cashDesc': 'تخلص منين توصلك البضاعة',
+    'payment.card': 'كارط بنكية',
+    'payment.cardDesc': 'خلاص فالأمان',
+    'payment.cardDetails': 'المعلومات ديال الكارط',
+    'payment.securePayment': 'خلاص آمن 100%',
+    'payment.testMode': 'مود التجربة: استعمل أي رقم باش تجرب',
+    'payment.cardNumber': 'رقم الكارط',
+    'payment.cardName': 'السميا لي كاينة فالكارط',
+    'payment.expiryDate': 'تاريخ الصلاحية',
+    'payment.totalAmount': 'المبلغ الكامل',
+    'payment.payNow': 'خلص دابا',
+    'payment.processing': 'كيتصاوب...',
+    'payment.cashOnDelivery': 'غادي تخلص {amount} درهم كاش للسائق',
+
+    // Legal
+    'legal.cgu': 'الشروط ديال الاستعمال',
+    'legal.privacy': 'الخصوصية',
+    'legal.terms': 'الشروط ديال الاستعمال',
+    'legal.dataProtection': 'حماية المعلومات',
+
+    // Client View
+    'client.newRequest': 'طلب توصيل جديد',
+    'client.requestDescription': 'اطلب نقل البضاعة ديالك',
+    'client.deliveryInProgress': 'التوصيل فالطريق',
+    'client.driverOnWay': 'السائق فالطريق ليك',
+    'client.searchingDriver': 'كنقلبو على سائق',
+    'client.searchingDescription': 'كنقلبو على أحسن سائق للبضاعة ديالك',
+    'client.driversNearby': 'سائقين قريبين منك',
+    'client.cancelSearch': 'وقف التقليب',
+    'client.cancelDelivery': 'إلغي التوصيل',
+    'client.completeDelivery': 'سالا التوصيل',
+    'client.deliveryHistory': 'التاريخ ديال التوصيلات',
+    'client.myDeliveries': 'شوف التوصيلات ديالي',
+    'client.deliveries': 'توصيلات',
+    'client.backToSearch': 'رجع للتقليب',
+    'client.requestDelivery': 'اطلب توصيل',
+    'client.cargo': 'البضاعة',
+    'client.cargoType': 'نوع المنتوج',
+    'client.cargoWeight': 'الوزن',
+    'client.cargoVolume': 'الحجم',
+    'client.cargoDescription': 'وصف البضاعة',
+    'client.cargoDescriptionPlaceholder': 'معلومات زايدة...',
+    'client.recipient': 'لي غادي يوصلوه',
+    'client.recipientName': 'سميا ديال لي غادي يوصلوه',
+    'client.recipientPhone': 'الطيليفون ديال لي غادي يوصلوه',
+    'client.price': 'الثمن',
+    'client.proposedPrice': 'الثمن المقترح',
+    'client.proposedPriceOptional': 'الثمن المقترح (ماشي واجب)',
+    'client.distance': 'المسافة',
+    'client.duration': 'المدة المتوقعة',
+    'client.capacity': 'السعة',
+    'client.max': 'الأقصى',
+    'client.pickupPoint': 'نقطة الاستلام',
+    'client.deliveryPoint': 'نقطة التوصيل',
+    'client.handling': 'محتاج شي حد يعاون',
+    'client.handlingPeople': 'شحال من واحد محتاجين',
+    'client.handlingNote': 'التعاون كيشمل التحميل والتفريغ',
+    'client.selectPerson': 'ختار',
+    'client.person1': 'واحد',
+    'client.person2': 'جوج',
+    'client.person3': '3 ديال الناس',
+    'client.person4': '4 ديال الناس ولا كثر',
+    'client.vehiclePreference': 'نوع المركبة',
+    'client.allVehicles': 'جميع المركبات',
+    'client.deliveryType': 'نوع التوصيل',
+    'client.directDelivery': 'توصيل مباشر',
+    'client.directDeliveryDesc': 'مستلم واحد',
+    'client.distribution': 'توزيع',
+    'client.distributionDesc': 'بزاف ديال المستلمين',
+    'client.addDestination': 'زيد وجهة',
+    'client.destination': 'الوجهة',
+    'client.estimatedPrice': 'الثمن المتوقع',
+    'client.calculatedPrice': 'الثمن محسوب أوطوماتيكمو',
+    'client.suggestedRange': 'النطاق المقترح',
+    'client.minimumPrice': 'أقل ثمن',
+    'client.priceBreakdown': 'تفاصيل الثمن',
+    'client.acceptPrice': 'قبل هاد الثمن',
+    'client.modifyPrice': 'بدل الثمن',
+
+    // Driver View
+    'driver.available': 'متوفر',
+    'driver.unavailable': 'ماشي متوفر',
+    'driver.goOnline': 'دخل أونلاين',
+    'driver.goOffline': 'خرج أونلاين',
+    'driver.newRequests': 'طلبات جداد',
+    'driver.noRequests': 'ماكاين حتى طلب دابا',
+    'driver.activeDelivery': 'توصيل جاري',
+    'driver.dashboard': 'لوحة القيادة',
+    'driver.todayEarnings': 'الربح ديال اليوم',
+    'driver.todayDeliveries': 'التوصيلات ديال اليوم',
+    'driver.rating': 'التقييم',
+    'driver.totalDeliveries': 'مجموع التوصيلات',
+    'driver.accept': 'قبل',
+    'driver.reject': 'رفض',
+    'driver.startDelivery': 'بدا التوصيل',
+    'driver.pickupComplete': 'الاستلام سالا',
+    'driver.completeDelivery': 'سالا التوصيل',
+    'driver.client': 'الكليان',
+    'driver.contact': 'تواصل',
+
+    // Cargo Types
+    'cargo.electromenager': 'أدوات كهربائية',
+    'cargo.mobilier': 'موبيليا',
+    'cargo.electronique': 'إلكترونيك',
+    'cargo.nourriture': 'ماكلة',
+    'cargo.vetements': 'حوايج',
+    'cargo.construction': 'مواد البناء',
+    'cargo.cartons': 'كارطونات / طرود',
+    'cargo.fragile': 'حاجات كيتكسرو',
+    'cargo.autre': 'حاجة أخرى',
   },
   en: {
     // Navigation & General
@@ -667,6 +901,7 @@ const translations = {
     'client.destination': 'Destination',
     'client.estimatedPrice': 'Estimated price',
     'client.calculatedPrice': 'Price calculated automatically',
+    'client.suggestedRange': 'Suggested range',
     'client.minimumPrice': 'Minimum price',
     'client.priceBreakdown': 'Price breakdown',
     'client.acceptPrice': 'Accept this price',
@@ -713,7 +948,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const savedLanguage = localStorage.getItem('cargoshare_language') as Language
-    if (savedLanguage && ['fr', 'ar', 'en'].includes(savedLanguage)) {
+    if (savedLanguage && ['fr', 'ar', 'en', 'darija'].includes(savedLanguage)) {
       setLanguageState(savedLanguage)
     }
   }, [])
@@ -721,10 +956,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const setLanguage = (lang: Language) => {
     setLanguageState(lang)
     localStorage.setItem('cargoshare_language', lang)
-    // Update document direction for Arabic
-    if (lang === 'ar') {
+    // Update document direction for Arabic script languages (Arabic & Darija)
+    if (lang === 'ar' || lang === 'darija') {
       document.documentElement.setAttribute('dir', 'rtl')
-      document.documentElement.setAttribute('lang', 'ar')
+      document.documentElement.setAttribute('lang', lang === 'darija' ? 'ar' : lang)
     } else {
       document.documentElement.setAttribute('dir', 'ltr')
       document.documentElement.setAttribute('lang', lang)

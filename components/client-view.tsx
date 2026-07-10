@@ -869,7 +869,9 @@ export function ClientView() {
                 <Input
                   id="price"
                   type="number"
-                  placeholder={calculatedPricing ? calculatedPricing.finalPrice.toString() : "Proposez votre prix"}
+                  placeholder={calculatedPricing
+                    ? `${calculatedPricing.suggestedMinPrice} - ${calculatedPricing.suggestedMaxPrice}`
+                    : "Proposez votre prix"}
                   value={proposedPrice}
                   onChange={(e) => setProposedPrice(e.target.value)}
                   className="pl-10"
