@@ -1,0 +1,57 @@
+{
+  "resources": {
+    "android": {
+      "icon": {
+        "sources": ["resources/icon.png"],
+        "sizes": [
+          { "width": 36, "height": 36, "density": "ldpi" },
+          { "width": 48, "height": 48, "density": "mdpi" },
+          { "width": 72, "height": 72, "density": "hdpi" },
+          { "width": 96, "height": 96, "density": "xhdpi" },
+          { "width": 144, "height": 144, "density": "xxhdpi" },
+          { "width": 192, "height": 192, "density": "xxxhdpi" }
+        ]
+      },
+      "splash": {
+        "sources": ["resources/splash.png"],
+        "sizes": [
+          { "width": 320, "height": 480, "density": "ldpi" },
+          { "width": 480, "height": 800, "density": "mdpi" },
+          { "width": 720, "height": 1280, "density": "hdpi" },
+          { "width": 1080, "height": 1920, "density": "xhdpi" },
+          { "width": 1440, "height": 2560, "density": "xxhdpi" },
+          { "width": 2160, "height": 3840, "density": "xxxhdpi" }
+        ]
+      }
+    },
+    "ios": {
+      "icon": {
+        "sources": ["resources/icon.png"],
+        "sizes": [
+          { "width": 20, "height": 20, "scale": 1, "idiom": "iphone" },
+          { "width": 20, "height": 20, "scale": 2, "idiom": "iphone" },
+          { "width": 20, "height": 20, "scale": 3, "idiom": "iphone" },
+          { "width": 29, "height": 29, "scale": 1, "idiom": "iphone" },
+          { "width": 29, "height": 29, "scale": 2, "idiom": "iphone" },
+          { "width": 29, "height": 29, "scale": 3, "idiom": "iphone" },
+          { "width": 40, "height": 40, "scale": 2, "idiom": "iphone" },
+          { "width": 40, "height": 40, "scale": 3, "idiom": "iphone" },
+          { "width": 60, "height": 60, "scale": 2, "idiom": "iphone" },
+          { "width": 60, "height": 60, "scale": 3, "idiom": "iphone" },
+          { "width": 1024, "height": 1024, "scale": 1, "idiom": "ios-marketing" }
+        ]
+      },
+      "splash": {
+        "sources": ["resources/splash.png"],
+        "sizes": [
+          { "width": 1242, "height": 2688, "idiom": "iphone", "orientation": "portrait" },
+          { "width": 1125, "height": 2436, "idiom": "iphone", "orientation": "portrait" },
+          { "width": 828, "height": 1792, "idiom": "iphone", "orientation": "portrait" },
+          { "width": 1242, "height": 2208, "idiom": "iphone", "orientation": "portrait" },
+          { "width": 750, "height": 1334, "idiom": "iphone", "orientation": "portrait" },
+          { "width": 640, "height": 1136, "idiom": "iphone", "orientation": "portrait" }
+        ]
+      }
+    }
+  }
+}
