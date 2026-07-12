@@ -17,10 +17,19 @@ CREATE TABLE IF NOT EXISTS profiles (
   phone             TEXT,
   role              TEXT NOT NULL CHECK (role IN ('client','driver','super_admin')),
   is_business       BOOLEAN DEFAULT FALSE,
+  business_name     TEXT,
+  business_tax_id   TEXT, -- ICE / identifiant fiscal
+  billing_address   TEXT,
   is_active         BOOLEAN DEFAULT TRUE,
   created_at        TIMESTAMPTZ DEFAULT NOW()
 );
 CREATE INDEX IF NOT EXISTS idx_profiles_role ON profiles(role);
+
+-- Ajout des champs entreprise (client/chauffeur "société") — sans danger à
+-- rejouer sur une base déjà créée avec l'ancien schéma.
+ALTER TABLE profiles ADD COLUMN IF NOT EXISTS business_name   TEXT;
+ALTER TABLE profiles ADD COLUMN IF NOT EXISTS business_tax_id TEXT;
+ALTER TABLE profiles ADD COLUMN IF NOT EXISTS billing_address TEXT;
 
 -- ── PERMISSIONS PAR RÔLE (gérées par le Super Admin) ──────────
 CREATE TABLE IF NOT EXISTS role_permissions (

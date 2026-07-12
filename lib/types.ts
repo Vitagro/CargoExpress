@@ -7,6 +7,9 @@ export interface User {
   phone: string
   role: 'client' | 'driver' | 'both' | 'super_admin'
   isBusiness?: boolean
+  businessName?: string
+  businessTaxId?: string // ICE / identifiant fiscal
+  billingAddress?: string
   avatar?: string
   rating: number
   totalDeliveries: number

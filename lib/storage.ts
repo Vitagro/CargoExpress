@@ -12,6 +12,9 @@ function mirrorProfileToSupabase(user: User): void {
     phone: user.phone || null,
     role: user.role === 'both' ? 'client' : user.role,
     is_business: !!user.isBusiness,
+    business_name: user.businessName || null,
+    business_tax_id: user.businessTaxId || null,
+    billing_address: user.billingAddress || null,
   }]).then(({ error }) => {
     if (error) console.warn('[Supabase] profile mirror failed:', error.message)
   })

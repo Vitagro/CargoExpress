@@ -28,6 +28,9 @@ export function Onboarding() {
     email: '',
     phone: '',
     isBusiness: false,
+    businessName: '',
+    businessTaxId: '',
+    billingAddress: '',
     vehicleType: '' as VehicleType | '',
     vehiclePlate: '',
     vehicleColor: '',
@@ -37,8 +40,9 @@ export function Onboarding() {
     maxVolume: '',
   })
 
-  // Email is optional everywhere except for a driver/transport account registering as a business.
-  const emailRequired = selectedRole === 'driver' && formData.isBusiness
+  // Email is optional everywhere except for a business account (client or driver) —
+  // needed to send invoices.
+  const emailRequired = formData.isBusiness
   
   const [documents, setDocuments] = useState({
     cin: '',
@@ -76,6 +80,15 @@ export function Onboarding() {
       return
     }
 
+    if (formData.isBusiness && (!formData.businessName || !formData.billingAddress)) {
+      toast({
+        title: t('errors.error'),
+        description: "Merci de renseigner la raison sociale et l'adresse de facturation.",
+        variant: 'destructive',
+      })
+      return
+    }
+
     if (selectedRole === 'driver') {
       if (!formData.vehicleType || !formData.vehiclePlate || !formData.vehicleColor || 
           !formData.vehicleYear || !formData.licenseNumber || !formData.maxWeight || !formData.maxVolume) {
@@ -102,6 +115,9 @@ export function Onboarding() {
         phone: formData.phone,
         role: 'driver',
         isBusiness: formData.isBusiness,
+        businessName: formData.isBusiness ? formData.businessName : undefined,
+        businessTaxId: formData.isBusiness ? formData.businessTaxId : undefined,
+        billingAddress: formData.isBusiness ? formData.billingAddress : undefined,
         vehicleType: formData.vehicleType as VehicleType,
         vehiclePlate: formData.vehiclePlate,
         vehicleColor: formData.vehicleColor,
@@ -119,6 +135,10 @@ export function Onboarding() {
         email: formData.email,
         phone: formData.phone,
         role: 'client',
+        isBusiness: formData.isBusiness,
+        businessName: formData.isBusiness ? formData.businessName : undefined,
+        businessTaxId: formData.isBusiness ? formData.businessTaxId : undefined,
+        billingAddress: formData.isBusiness ? formData.billingAddress : undefined,
       })
 
       login(newUser)
@@ -284,21 +304,58 @@ export function Onboarding() {
             </div>
           </div>
 
+          <div className="flex items-center gap-2 pt-2">
+            <input
+              type="checkbox"
+              id="isBusiness"
+              className="h-4 w-4 rounded border-gray-300"
+              checked={formData.isBusiness}
+              onChange={(e) => setFormData((prev) => ({ ...prev, isBusiness: e.target.checked }))}
+            />
+            <Label htmlFor="isBusiness" className="cursor-pointer font-normal">
+              Je m'inscris en tant qu'entreprise (email professionnel requis)
+            </Label>
+          </div>
+
+          {formData.isBusiness && (
+            <div className="pt-2 border-t pt-4">
+              <h3 className="font-semibold mb-4 text-balance">Informations de facturation</h3>
+              <div className="grid md:grid-cols-2 gap-4">
+                <div className="space-y-2 md:col-span-2">
+                  <Label htmlFor="businessName">Raison sociale *</Label>
+                  <Input
+                    id="businessName"
+                    placeholder="Nom de l'entreprise"
+                    value={formData.businessName}
+                    onChange={(e) => handleInputChange('businessName', e.target.value)}
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="businessTaxId">ICE / identifiant fiscal</Label>
+                  <Input
+                    id="businessTaxId"
+                    placeholder="000000000000000"
+                    value={formData.businessTaxId}
+                    onChange={(e) => handleInputChange('businessTaxId', e.target.value)}
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="billingAddress">Adresse de facturation *</Label>
+                  <Input
+                    id="billingAddress"
+                    placeholder="Rue, ville, code postal"
+                    value={formData.billingAddress}
+                    onChange={(e) => handleInputChange('billingAddress', e.target.value)}
+                  />
+                </div>
+              </div>
+            </div>
+          )}
+
           {selectedRole === 'driver' && (
             <>
-              <div className="flex items-center gap-2 pt-2">
-                <input
-                  type="checkbox"
-                  id="isBusiness"
-                  className="h-4 w-4 rounded border-gray-300"
-                  checked={formData.isBusiness}
-                  onChange={(e) => setFormData((prev) => ({ ...prev, isBusiness: e.target.checked }))}
-                />
-                <Label htmlFor="isBusiness" className="cursor-pointer font-normal">
-                  Je m'inscris en tant qu'entreprise (email professionnel requis)
-                </Label>
-              </div>
-
               <div className="pt-4 border-t">
                 <h3 className="font-semibold mb-4 text-balance">{t('form.vehicleInfo')}</h3>
                 <div className="grid md:grid-cols-2 gap-4">
